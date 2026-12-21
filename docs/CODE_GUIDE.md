@@ -251,10 +251,8 @@ export interface RequestItem {
   updatedAt: string;
 }
 
-/** Поля, которые клиент передаёт при создании заявки. */
 export type NewRequestData = Omit<RequestItem, 'id' | 'createdAt' | 'updatedAt'>;
 
-/** Поля, которые можно изменить при редактировании. */
 export type RequestPatch = Partial<NewRequestData>;
 ```
 
@@ -327,10 +325,6 @@ import type { NewRequestData, RequestItem } from './types.js';
 
 type SeedItem = NewRequestData & { hoursAgo: number };
 
-/**
- * Демо-заявки для первого запуска. Даты создаются относительно текущего времени,
- * чтобы список выглядел актуальным.
- */
 const SEED_ITEMS: SeedItem[] = [
   {
     title: 'Нет доступа к CRM после смены отдела',
@@ -482,10 +476,6 @@ import type { NewRequestData, RequestItem, RequestPatch } from './types.js';
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultDataFile = path.resolve(currentDir, '..', 'data', 'requests.json');
 
-/**
- * Простое хранилище заявок в JSON-файле.
- * Для учебного проекта этого достаточно; в реальном продукте его заменяет БД (например, PostgreSQL + TypeORM).
- */
 export class RequestStore {
   private readonly filePath: string;
   private requests: RequestItem[] = [];
@@ -503,9 +493,7 @@ export class RequestStore {
           this.requests = parsed as RequestItem[];
           return;
         }
-      } catch {
-        // Повреждённый файл не должен ронять сервер – пересоздадим демо-данные.
-      }
+      } catch {}
     }
 
     this.requests = createSeedRequests();
@@ -666,7 +654,6 @@ export function createApp(store: RequestStore) {
     res.status(204).send();
   });
 
-  // В production-режиме (после npm run build) Express раздаёт собранный фронтенд.
   if (existsSync(clientDistDir)) {
     app.use(express.static(clientDistDir));
     app.use((req, res, next) => {
@@ -872,7 +859,6 @@ export interface RequestItem {
   updatedAt: string;
 }
 
-/** То, что отправляет форма при создании или редактировании заявки. */
 export interface RequestInput {
   title: string;
   description: string;
@@ -1112,7 +1098,6 @@ const PRIORITY_WEIGHT: Record<RequestPriority, number> = {
   high: 3,
 };
 
-/** Фильтрует заявки по строке поиска, статусу, приоритету и категории. */
 export function filterRequests(requests: RequestItem[], filters: RequestFilters): RequestItem[] {
   const query = filters.search.trim().toLowerCase();
 
@@ -1127,7 +1112,6 @@ export function filterRequests(requests: RequestItem[], filters: RequestFilters)
   });
 }
 
-/** Возвращает новый массив, отсортированный выбранным способом. */
 export function sortRequests(requests: RequestItem[], sort: SortOption): RequestItem[] {
   const result = [...requests];
 
@@ -1184,7 +1168,6 @@ import type { RequestInput } from '../types';
 
 export type RequestFormErrors = Partial<Record<keyof RequestInput, string>>;
 
-/** Проверяет поля формы до отправки на сервер. */
 export function validateRequestForm(values: RequestInput): RequestFormErrors {
   const errors: RequestFormErrors = {};
 
@@ -1220,7 +1203,6 @@ export function validateRequestForm(values: RequestInput): RequestFormErrors {
   return errors;
 }
 
-/** Убирает лишние пробелы по краям текстовых полей перед отправкой. */
 export function normalizeRequestInput(values: RequestInput): RequestInput {
   return {
     ...values,
@@ -1975,7 +1957,6 @@ import { normalizeRequestInput, validateRequestForm, type RequestFormErrors } fr
 
 interface RequestFormDialogProps {
   open: boolean;
-  /** null – создание новой заявки, иначе – редактирование переданной. */
   request: RequestItem | null;
   onClose: () => void;
   onSubmit: (values: RequestInput) => Promise<void>;
