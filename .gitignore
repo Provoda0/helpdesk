@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.local
+
+# Демо-данные создаются автоматически при первом запуске сервера
+server/data/
+
+# Логи и служебные файлы
+*.log
+.DS_Store
+Thumbs.db
