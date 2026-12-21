@@ -8,7 +8,7 @@ const dateTimeFormatter = new Intl.DateTimeFormat('ru-RU', {
 
 export function formatDateTime(iso: string): string {
   const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return '–';
   return dateTimeFormatter.format(date);
 }
 

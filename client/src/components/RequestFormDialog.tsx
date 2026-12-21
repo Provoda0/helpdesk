@@ -30,7 +30,7 @@ import { normalizeRequestInput, validateRequestForm, type RequestFormErrors } fr
 
 interface RequestFormDialogProps {
   open: boolean;
-  /** null — создание новой заявки, иначе — редактирование переданной. */
+  /** null – создание новой заявки, иначе – редактирование переданной. */
   request: RequestItem | null;
   onClose: () => void;
   onSubmit: (values: RequestInput) => Promise<void>;
@@ -143,7 +143,7 @@ export function RequestFormDialog({ open, request, onClose, onSubmit }: RequestF
             <Typography variant="body2" color="text.secondary">
               {request
                 ? `Код заявки: ${request.id}`
-                : 'Опишите проблему или задачу — заявка появится в общем списке.'}
+                : 'Опишите проблему или задачу – заявка появится в общем списке.'}
             </Typography>
           </Box>
           <IconButton aria-label="Закрыть окно" onClick={handleClose} disabled={saving} size="small">

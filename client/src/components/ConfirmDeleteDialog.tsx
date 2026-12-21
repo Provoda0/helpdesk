@@ -36,7 +36,7 @@ export function ConfirmDeleteDialog({ request, deleting, onClose, onConfirm }: C
               Заявка будет удалена без возможности восстановления.
             </Typography>
             <Alert severity="warning" variant="outlined">
-              {request.id} — {request.title}
+              {request.id} – {request.title}
             </Alert>
           </Box>
         ) : null}

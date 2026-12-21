@@ -121,7 +121,7 @@ export function RequestsTable({
                     <Typography variant="body2" color="text.secondary">
                       {hasAnyRequests
                         ? 'Попробуйте изменить условия поиска или сбросить фильтры.'
-                        : 'Создайте первую заявку — она появится в списке.'}
+                        : 'Создайте первую заявку – она появится в списке.'}
                     </Typography>
                   </Box>
                 </TableCell>
