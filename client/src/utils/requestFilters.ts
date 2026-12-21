@@ -26,7 +26,6 @@ const PRIORITY_WEIGHT: Record<RequestPriority, number> = {
   high: 3,
 };
 
-/** Фильтрует заявки по строке поиска, статусу, приоритету и категории. */
 export function filterRequests(requests: RequestItem[], filters: RequestFilters): RequestItem[] {
   const query = filters.search.trim().toLowerCase();
 
@@ -41,7 +40,6 @@ export function filterRequests(requests: RequestItem[], filters: RequestFilters)
   });
 }
 
-/** Возвращает новый массив, отсортированный выбранным способом. */
 export function sortRequests(requests: RequestItem[], sort: SortOption): RequestItem[] {
   const result = [...requests];
 

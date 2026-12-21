@@ -2,7 +2,6 @@ import type { RequestInput } from '../types';
 
 export type RequestFormErrors = Partial<Record<keyof RequestInput, string>>;
 
-/** Проверяет поля формы до отправки на сервер. */
 export function validateRequestForm(values: RequestInput): RequestFormErrors {
   const errors: RequestFormErrors = {};
 
@@ -38,7 +37,6 @@ export function validateRequestForm(values: RequestInput): RequestFormErrors {
   return errors;
 }
 
-/** Убирает лишние пробелы по краям текстовых полей перед отправкой. */
 export function normalizeRequestInput(values: RequestInput): RequestInput {
   return {
     ...values,

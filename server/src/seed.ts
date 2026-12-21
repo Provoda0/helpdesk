@@ -2,10 +2,6 @@ import type { NewRequestData, RequestItem } from './types.js';
 
 type SeedItem = NewRequestData & { hoursAgo: number };
 
-/**
- * Демо-заявки для первого запуска. Даты создаются относительно текущего времени,
- * чтобы список выглядел актуальным.
- */
 const SEED_ITEMS: SeedItem[] = [
   {
     title: 'Нет доступа к CRM после смены отдела',

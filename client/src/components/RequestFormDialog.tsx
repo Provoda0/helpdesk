@@ -30,7 +30,6 @@ import { normalizeRequestInput, validateRequestForm, type RequestFormErrors } fr
 
 interface RequestFormDialogProps {
   open: boolean;
-  /** null – создание новой заявки, иначе – редактирование переданной. */
   request: RequestItem | null;
   onClose: () => void;
   onSubmit: (values: RequestInput) => Promise<void>;

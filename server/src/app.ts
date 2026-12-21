@@ -78,7 +78,6 @@ export function createApp(store: RequestStore) {
     res.status(204).send();
   });
 
-  // В production-режиме (после npm run build) Express раздаёт собранный фронтенд.
   if (existsSync(clientDistDir)) {
     app.use(express.static(clientDistDir));
     app.use((req, res, next) => {

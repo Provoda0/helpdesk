@@ -21,7 +21,6 @@ export interface RequestItem {
   updatedAt: string;
 }
 
-/** То, что отправляет форма при создании или редактировании заявки. */
 export interface RequestInput {
   title: string;
   description: string;

@@ -8,10 +8,6 @@ import type { NewRequestData, RequestItem, RequestPatch } from './types.js';
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultDataFile = path.resolve(currentDir, '..', 'data', 'requests.json');
 
-/**
- * Простое хранилище заявок в JSON-файле.
- * Для учебного проекта этого достаточно; в реальном продукте его заменяет БД (например, PostgreSQL + TypeORM).
- */
 export class RequestStore {
   private readonly filePath: string;
   private requests: RequestItem[] = [];
@@ -29,9 +25,7 @@ export class RequestStore {
           this.requests = parsed as RequestItem[];
           return;
         }
-      } catch {
-        // Повреждённый файл не должен ронять сервер – пересоздадим демо-данные.
-      }
+      } catch {}
     }
 
     this.requests = createSeedRequests();

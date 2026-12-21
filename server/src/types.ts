@@ -21,8 +21,6 @@ export interface RequestItem {
   updatedAt: string;
 }
 
-/** Поля, которые клиент передаёт при создании заявки. */
 export type NewRequestData = Omit<RequestItem, 'id' | 'createdAt' | 'updatedAt'>;
 
-/** Поля, которые можно изменить при редактировании. */
 export type RequestPatch = Partial<NewRequestData>;
